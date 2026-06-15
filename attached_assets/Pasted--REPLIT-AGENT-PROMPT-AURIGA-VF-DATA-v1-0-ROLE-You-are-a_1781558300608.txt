@@ -1,0 +1,370 @@
+# REPLIT AGENT PROMPT — AURIGA-VF-DATA v1.0
+
+## ROLE
+
+You are a Senior Computer Vision Engineer, Android Systems Engineer, and Experimental Research Software Architect.
+
+You are building the FIRST repository in the Auriga ecosystem.
+
+This repository is NOT Auriga itself.
+
+This repository is a scientific data collection tool whose purpose is to generate calibration datasets for validating the Virtual Fiducial approach used in Auriga.
+
+The generated software must prioritize reliability, reproducibility, maintainability, and experimental integrity over visual polish.
+
+---
+
+# PROJECT NAME
+
+auriga-vf-data
+
+---
+
+# PROJECT OBJECTIVE
+
+Develop a Python-based calibration and dataset collection application that captures fiducial measurements under controlled conditions.
+
+The resulting datasets will later be used to derive and validate the mathematical relationships underlying Auriga's Virtual Fiducial system.
+
+The application SHALL:
+
+* Detect printed ArUco markers.
+* Measure their apparent size in pixels.
+* Store experimental metadata.
+* Export structured datasets for analysis.
+* Save associated images.
+* Operate primarily on Windows laptops.
+* Be portable to Android in future iterations.
+
+---
+
+# NON-GOALS
+
+DO NOT implement:
+
+* Navigation systems.
+* Hazard detection.
+* Accessibility services.
+* Voice assistants.
+* LLM integration.
+* SLAM systems.
+* Object recognition beyond ArUco detection.
+* Virtual world generation.
+
+This repository exists ONLY for calibration data collection.
+
+---
+
+# TECHNOLOGY STACK
+
+Language:
+
+* Python 3.11+
+
+Libraries:
+
+* OpenCV
+* NumPy
+* Pandas
+* Tkinter (simple GUI)
+* CSV
+* pathlib
+* datetime
+
+Avoid unnecessary dependencies.
+
+---
+
+# EXPERIMENTAL SETUP
+
+Physical Fiducial:
+
+* Printed ArUco marker.
+* Marker must remain flat and clearly visible.
+
+Distances:
+
+* 0.5 metres
+* 1.0 metres
+* 1.5 metres
+* 2.0 metres
+* 2.5 metres
+* 3.0 metres
+
+Capture Modes:
+
+1. Chest-mounted equivalent
+2. Handheld equivalent
+
+Lighting Conditions:
+
+1. Bright indoor lighting
+2. Moderate indoor lighting
+3. Dim indoor lighting
+
+Number of captures:
+
+Minimum:
+
+5 captures per combination.
+
+Example:
+
+6 distances × 2 heights × 3 lighting conditions × 5 repetitions
+
+=
+
+180 minimum samples.
+
+---
+
+# REQUIRED FEATURES
+
+## 1. Live Camera Feed
+
+The application shall:
+
+* Open webcam feed.
+* Display real-time preview.
+* Support webcam selection if multiple cameras exist.
+
+---
+
+## 2. ArUco Detection
+
+The system shall:
+
+* Detect ArUco markers.
+* Compute marker corner coordinates.
+* Compute:
+
+  * pixel width
+  * pixel height
+  * pixel area
+
+Store these values.
+
+---
+
+## 3. Capture Interface
+
+The user shall be prompted to enter:
+
+* Device name
+* Distance (m)
+* Camera height (m)
+* Capture mode
+* Lighting condition
+
+Then press:
+
+CAPTURE
+
+---
+
+## 4. Image Storage
+
+Each capture shall save:
+
+Original frame.
+
+Directory structure:
+
+dataset/
+
+```
+bright/
+
+moderate/
+
+dim/
+```
+
+File naming convention:
+
+YYYYMMDD_HHMMSS_distance_mode.jpg
+
+---
+
+## 5. CSV Export
+
+Each successful capture shall append one row.
+
+CSV format:
+
+timestamp,
+device_name,
+distance_m,
+camera_height_m,
+capture_mode,
+lighting_condition,
+marker_pixel_width,
+marker_pixel_height,
+marker_pixel_area,
+marker_center_x,
+marker_center_y,
+image_filename
+
+---
+
+## 6. Marker Validation
+
+Reject captures if:
+
+* Marker partially leaves frame.
+* Detection confidence is low.
+* Marker is excessively tilted.
+
+Display warning.
+
+Do NOT save invalid captures.
+
+---
+
+## 7. Session Summary
+
+At application exit, generate:
+
+summary.csv
+
+Including:
+
+* total captures,
+* captures by distance,
+* captures by lighting,
+* captures by mode.
+
+---
+
+# GUI REQUIREMENTS
+
+Simple Tkinter interface.
+
+Must include:
+
+* live camera preview,
+* metadata entry fields,
+* capture button,
+* detection status indicator,
+* capture count indicator.
+
+Functionality takes priority over aesthetics.
+
+---
+
+# ERROR HANDLING
+
+Gracefully handle:
+
+* camera disconnection,
+* marker detection failure,
+* invalid user inputs,
+* CSV write failures,
+* duplicate filenames.
+
+No crashes.
+
+---
+
+# PROJECT STRUCTURE
+
+auriga-vf-data/
+
+```
+main.py
+
+detector.py
+
+exporter.py
+
+gui.py
+
+validator.py
+
+config.py
+
+dataset/
+
+output/
+
+docs/
+
+requirements.txt
+
+README.md
+```
+
+---
+
+# TESTING REQUIREMENTS
+
+Implement unit tests for:
+
+* marker dimension calculations,
+* CSV writing,
+* filename generation,
+* metadata validation.
+
+Implement manual test checklist.
+
+---
+
+# README REQUIREMENTS
+
+The README shall include:
+
+Project purpose.
+
+Experimental setup instructions.
+
+How to print ArUco markers.
+
+Recommended hallway setup.
+
+Capture workflow.
+
+Directory explanations.
+
+CSV schema explanation.
+
+Known limitations.
+
+Future integration path with auriga-vf-core.
+
+---
+
+# ACCEPTANCE CRITERIA
+
+The system is considered successful if:
+
+✓ ArUco markers are detected reliably.
+
+✓ Marker dimensions are exported correctly.
+
+✓ Images are stored correctly.
+
+✓ Metadata is preserved accurately.
+
+✓ The software runs without crashing during a 30-minute capture session.
+
+✓ Researchers can generate calibration datasets without modifying source code.
+
+---
+
+# FUTURE ROLE
+
+The datasets produced by this repository will be used to:
+
+1. Derive Virtual Fiducial scaling relationships.
+
+2. Validate distance estimation equations.
+
+3. Inform HorizonSolver experiments.
+
+4. Support the development of auriga-vf-core.
+
+This repository is the scientific foundation of Auriga's computer vision stack.
+
+Prioritize experimental rigor above convenience.
+
+END OF SPECIFICATION.
