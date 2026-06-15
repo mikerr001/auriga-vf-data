@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "JolQOmlPvucC7lyxvpiah"
+uri = "file://auriga_vf_data_colab.zip"
+type = "unspecified"
+title = "auriga_vf_data_colab.ipynb — Download"
